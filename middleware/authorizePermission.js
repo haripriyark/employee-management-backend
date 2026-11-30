@@ -10,6 +10,12 @@ const authorizePermission = (...allowedPermissions) => {
             throw new AppError('Permissions not configured', 500);
         }
         const userPermissions = req.user?.permissions || [];
+        if (!Array.isArray(userPermissions)) {
+            throw new AppError(
+                "Invalid permission configuration",
+                500
+            );
+        }
         // normalize user permissions
         const normalizedPermissions = normalizeArray(userPermissions);
         // normalize allowed permissions

@@ -19,11 +19,6 @@ app.use('/api/auth', authRoutes);
 // Error Handler
 app.use(errorHandler);
 
-// connectDB();
-// app.listen(PORT, () => {
-//     console.log(`Server running on port : ${PORT}`);
-// })
-
 const startServer = async () => {
     try {
         await connectDB();

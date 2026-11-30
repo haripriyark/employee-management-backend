@@ -5,6 +5,7 @@ const generateAuthTokens = (user) => {
     const accessPayload = {
         userId: user._id,
         role: user.role,
+        permissions: user.permissions,
         accessTokenVersion: user.accessTokenVersion
     }
     const accessToken = generateToken(accessPayload, "access");

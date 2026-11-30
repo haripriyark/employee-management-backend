@@ -11,7 +11,7 @@ const authorize = (...allowedRoles) => {
         if (!role) {
             throw new AppError("User role not found", 403);
         }
-        if (!allowedRoles) {
+        if (allowedRoles.length === 0) {
             throw new AppError('Roles not configured', 500);
         }
         const normalizedUserRole = role.trim().toLowerCase();

@@ -17,7 +17,7 @@ const authenticate = asyncHandler(async (req, res, next) => {
     }
     let userId, accessTokenVersion;
     try {
-        decoded = verifyToken(token, "access");
+        const decoded = verifyToken(token, "access");
         userId = decoded.userId;
         accessTokenVersion = decoded.accessTokenVersion;
     } catch (err) {

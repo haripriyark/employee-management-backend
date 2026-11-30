@@ -2,6 +2,7 @@ const User = require("../models/User");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { generateAuthTokens } = require("../utils/generateToken");
 const { isValidEmail } = require("../utils/validateEmail");
+const { ROLES, ROLE_PERMISSIONS } = require("../constants/roles");
 const { AppError } = require("../utils/AppError");
 
 const registerUser = asyncHandler(async (req, res) => {
@@ -27,10 +28,14 @@ const registerUser = asyncHandler(async (req, res) => {
     if (user) {
         throw new AppError("User already exists", 409);
     }
+    const role = ROLES.EMPLOYEE;
+    const permissions = ROLE_PERMISSIONS[role] || [];
     const newUser = await User.create({
         name: normalizedName,
         email: normalizedEmail,
-        password
+        password,
+        role,
+        permissions
     })
     return res.status(201).json({
         message: 'New user created successfully',
@@ -38,7 +43,8 @@ const registerUser = asyncHandler(async (req, res) => {
             id: newUser._id,
             name: newUser.name,
             email: newUser.email,
-            role: newUser.role
+            role: newUser.role,
+            permissions: newUser.permissions
         },
         success: true
     })
