@@ -4,12 +4,13 @@ const PERMISSIONS = require("../constants/permissions");
 
 const { authenticate } = require("../middleware/authenticate.js");
 const { authorize } = require("../middleware/authorize.js");
+const { authorizePermission } = require("../middleware/authorizePermission.js");
+
 const { createEmployee,
     getAllEmployees,
     getEmployeeById,
     updateEmployee,
     deleteEmployee } = require('../controllers/employeeController');
-const { authorizePermission } = require("../middleware/authorizePermission.js");
 
 // authorize(
 //     "admin",

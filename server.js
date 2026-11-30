@@ -7,6 +7,7 @@ const PORT = process.env.PORT;
 const connectDB = require("./config/db.js");
 const employeeRoutes = require("./routes/employeeRoutes.js");
 const authRoutes = require("./routes/authRoutes.js");
+const userRoutes = require("./routes/userRoutes.js");
 const errorHandler = require("./middleware/errorHandler.js");
 
 // cors
@@ -16,6 +17,7 @@ app.use(cors({
 // Routes
 app.use('/api/employees', employeeRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 // Error Handler
 app.use(errorHandler);
 
