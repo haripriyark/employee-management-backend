@@ -8,7 +8,7 @@ const ROLES = {
 
 const ROLE_PERMISSIONS = {
 
-    admin: [
+    [ROLES.ADMIN]: [
         PERMISSIONS.EMPLOYEE_CREATE,
         PERMISSIONS.EMPLOYEE_READ,
         PERMISSIONS.EMPLOYEE_UPDATE,
@@ -27,7 +27,7 @@ const ROLE_PERMISSIONS = {
     ],
 
 
-    hr: [
+    [ROLES.HR]: [
         PERMISSIONS.EMPLOYEE_CREATE,
         PERMISSIONS.EMPLOYEE_READ,
         PERMISSIONS.EMPLOYEE_UPDATE,
@@ -40,7 +40,7 @@ const ROLE_PERMISSIONS = {
     ],
 
 
-    manager: [
+    [ROLES.MANAGER]: [
         PERMISSIONS.EMPLOYEE_READ,
         PERMISSIONS.EMPLOYEE_UPDATE,
 
@@ -51,11 +51,11 @@ const ROLE_PERMISSIONS = {
     ],
 
 
-    employee: [
+    [ROLES.EMPLOYEE]: [
         PERMISSIONS.PROFILE_VIEW,
         PERMISSIONS.PROFILE_UPDATE
     ]
 
 };
 
-module.exports = {ROLES, ROLE_PERMISSIONS};
+module.exports = { ROLES, ROLE_PERMISSIONS };
