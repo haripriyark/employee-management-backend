@@ -2,8 +2,10 @@ const User = require('../models/User');
 const { asyncHandler } = require('../utils/asyncHandler');
 const { AppError } = require("../utils/AppError");
 const { validateObjectId } = require('../utils/validateObjectId');
-const { ROLES, ROLE_PERMISSIONS } = require('../constants/roles');
-
+const { validateRole } = require('../utils/validateRole');
+const { validatePermission } = require('../utils/validatePermission');
+const { ROLE_PERMISSIONS } = require('../constants/roles');
+const { formatUserResponse } = require('../utils/formatUserResponse');
 
 const getUsers = asyncHandler(async (req, res) => {
     const users = await User.find().select('-password');
@@ -45,10 +47,36 @@ const updateUserRole = asyncHandler(async (req, res) => {
         },
     })
 });
-const validateRole = (role) => {
-    return ROLES[role.toUpperCase()] === role.toLowerCase();
-}
+const addPermission = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    if (!validateObjectId(id)) {
+        throw new AppError('Invalid user id', 400);
+    }
+    const { permission } = req.body;
+    const isValidPermission = validatePermission(permission);
+    if (!isValidPermission) {
+        throw new AppError('Invalid permission', 400);
+    }
+    const user = await User.findById(id).select("permissions");
+    if (!user) {
+        throw new AppError("User not found", 404);
+    }
+    if (user.permissions.includes(permission)) {
+        throw new AppError('Permission already assigned', 409);
+    }
+    user.permissions.push(permission);
+    const updatedUser = await user.save();
+    console.log("666666", updatedUser);
+    res.status(200).json({
+        message: 'Permission added sucessfully',
+        success: true,
+        user: formatUserResponse(updatedUser)
+    })
+})
+
+
 module.exports = {
     getUsers,
-    updateUserRole
+    updateUserRole,
+    addPermission
 }

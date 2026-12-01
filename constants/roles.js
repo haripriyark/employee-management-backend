@@ -1,4 +1,4 @@
-const PERMISSIONS = require('./permissions');
+const { PERMISSIONS } = require('./permissions');
 const ROLES = {
     ADMIN: "admin",
     HR: "hr",

@@ -17,4 +17,4 @@ const PERMISSIONS = {
     PROFILE_UPDATE: "profile:update"
 };
 
-module.exports = PERMISSIONS;
+module.exports = { PERMISSIONS };
