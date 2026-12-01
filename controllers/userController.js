@@ -57,7 +57,7 @@ const addPermission = asyncHandler(async (req, res) => {
     if (!isValidPermission) {
         throw new AppError('Invalid permission', 400);
     }
-    const user = await User.findById(id).select("permissions");
+    const user = await User.findById(id);
     if (!user) {
         throw new AppError("User not found", 404);
     }
@@ -66,14 +66,12 @@ const addPermission = asyncHandler(async (req, res) => {
     }
     user.permissions.push(permission);
     const updatedUser = await user.save();
-    console.log("666666", updatedUser);
     res.status(200).json({
         message: 'Permission added sucessfully',
         success: true,
         user: formatUserResponse(updatedUser)
     })
 })
-
 
 module.exports = {
     getUsers,
