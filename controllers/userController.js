@@ -72,9 +72,32 @@ const addPermission = asyncHandler(async (req, res) => {
         user: formatUserResponse(updatedUser)
     })
 })
-
+const removePermission = asyncHandler(async (req, res) => {
+    const { id, permission } = req.params;
+    if (!validateObjectId(id)) {
+        throw new AppError('Invalid user Id', 400);
+    }
+    if (!validatePermission(permission)) {
+        throw new AppError('Invalid permission', 400);
+    }
+    const user = await User.findById(id);
+    if (!user) {
+        throw new AppError("User not found", 404);
+    }
+    if (!user.permissions.includes(permission)) {
+        throw new AppError('Permission not found to remove.', 404);
+    }
+    user.permissions = user.permissions.filter(userPermission => userPermission !== permission);
+    const updatedUser = await user.save();
+    res.status(200).json({
+        message: 'Permission removed successfully',
+        success: true,
+        user: formatUserResponse(updatedUser)
+    })
+})
 module.exports = {
     getUsers,
     updateUserRole,
-    addPermission
+    addPermission,
+    removePermission
 }
