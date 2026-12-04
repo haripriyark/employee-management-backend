@@ -5,42 +5,72 @@ const mongoose = require('mongoose');
 
 const User = require('./../models/User');
 
+const seedUser = async ({
+    name,
+    email,
+    password,
+    role
+}) => {
+    if (!ROLE_PERMISSIONS[role]) {
+        throw new Error(`Unknown role: ${role}`);
+    }
+    const userExists = await User.findOne({ email });
+    if (userExists) {
+        console.log(`User-${email} exists`);
+        return;
+    }
+    const user = await User.create({
+        name,
+        email,
+        password,
+        role,
+        permissions: [...ROLE_PERMISSIONS[role]]
+    });
+    console.log(`Created ${role}:${email} : `, {
+        id: user._id,
+        email: user.email,
+        role: user.role,
+        permissions: user.permissions
+    });
+}
 
-const seedAdmin = async () => {
+const seedUsers = async () => {
     try {
-        console.log("Admin seed started");
+        console.log("Users seed started");
         if (!MONGODB_URI) {
             throw new Error("MONGODB_URI missing");
         }
         await mongoose.connect(MONGODB_URI);
         console.log("MongoDB connected");
-        const adminExists = await User.findOne({
-            email: process.env.ADMIN_EMAIL
-        });
-        if (adminExists) {
-            console.log("Admin already exists");
-            return;
+        for (const user of users) {
+            await seedUser(user)
         }
-        const admin = await User.create({
-            name: process.env.ADMIN_NAME,
-            email: process.env.ADMIN_EMAIL,
-            password: process.env.ADMIN_PASSWORD,
-            role: ROLES.ADMIN,
-            permissions: [...ROLE_PERMISSIONS[ROLES.ADMIN]]
-        });
-        console.log("Admin created successfully");
-        console.log("ADMIN : ", {
-            id: admin._id,
-            email: admin.email,
-            role: admin.role,
-            permissions: admin.permissions
-        });
     } catch (err) {
-        console.error("Admin seed failed", err);
+        console.error("Users seed failed", err);
     } finally {
         await mongoose.connection.close();
         console.log("MongoDB connection closed");
     }
-};
+}
 
-seedAdmin();
+const users = [
+    {
+        name: process.env.ADMIN_NAME,
+        email: process.env.ADMIN_EMAIL,
+        password: process.env.ADMIN_PASSWORD,
+        role: ROLES.ADMIN
+    },
+    {
+        name: process.env.HR_NAME,
+        email: process.env.HR_EMAIL,
+        password: process.env.HR_PASSWORD,
+        role: ROLES.HR
+    },
+    {
+        name: process.env.MANAGER_NAME,
+        email: process.env.MANAGER_EMAIL,
+        password: process.env.MANAGER_PASSWORD,
+        role: ROLES.MANAGER
+    },
+]
+seedUsers();
